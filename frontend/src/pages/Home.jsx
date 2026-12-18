@@ -150,13 +150,13 @@ const Home = () => {
       </Helmet>
 
       {/* Hero Section - Split Layout */}
-      <section className="relative min-h-[calc(100vh-4rem)] lg:h-[calc(100vh-4rem)] flex flex-col lg:flex-row overflow-hidden">
+      <section className="relative min-h-[calc(100vh-4rem)] xl:h-[calc(100vh-4rem)] flex flex-col xl:flex-row overflow-hidden">
         {/* Left Section - Welcome Content */}
         <motion.div
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="relative w-full lg:w-1/3 bg-slate-950 flex items-center justify-center p-8 lg:p-12"
+          className="relative w-full xl:w-1/3 bg-slate-950 flex items-center justify-center p-6 sm:p-8 xl:p-12"
         >
           {/* Blurred Book Spines Background */}
           <div
@@ -167,12 +167,12 @@ const Home = () => {
           ></div>
 
           {/* Welcome Content */}
-          <div className="relative z-10 max-w-md space-y-8 text-center lg:text-left">
+          <div className="relative z-10 max-w-md space-y-6 sm:space-y-8 text-center xl:text-left">
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.6, ease: "easeOut" }}
-              className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight"
+              className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-bold text-white leading-tight"
             >
               Nerdy Enough –{" "}
               <span className="text-emerald-400">
@@ -234,7 +234,7 @@ const Home = () => {
           initial={{ opacity: 0, x: 50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="relative hidden lg:flex w-full lg:w-2/3 bg-slate-900 overflow-visible"
+          className="relative hidden xl:flex w-full xl:w-2/3 bg-slate-900 overflow-hidden"
         >
           {/* Blurred Book Spines Background */}
           <div
@@ -266,10 +266,9 @@ const Home = () => {
                         duration: 0.8,
                         ease: [0.25, 0.1, 0.25, 1],
                       }}
-                      className="relative shrink-0 z-30 cursor-pointer"
+                      className="relative shrink-0 z-30 cursor-pointer w-[240px] 2xl:w-[300px]"
                       onClick={() => handleBookClick(activeIndex)}
                       whileHover={{ scale: 1.03, y: -5 }}
-                      style={{ width: "320px" }}
                     >
                       {/* Best Selling Badge */}
                       <motion.div
@@ -337,7 +336,7 @@ const Home = () => {
                     ({ book, stackPosition, originalIndex }) => {
                       // Calculate transform values for stack effect with better spacing
                       const scale = 1 - stackPosition * 0.1; // Each book 10% smaller
-                      const translateX = 80 + stackPosition * 70; // Better spacing: 80px initial + 70px per book
+                      const translateX = 56 + stackPosition * 52;
                       const translateZ = -stackPosition * 80; // Move back in 3D space
                       const opacity = 1 - stackPosition * 0.12; // Fade as they go back
                       const rotateY = stackPosition * 1.5; // Slight rotation for depth
@@ -387,7 +386,7 @@ const Home = () => {
                             transition: { duration: 0.3 },
                           }}
                         >
-                          <div className="relative" style={{ width: "280px" }}>
+                          <div className="relative w-[200px] 2xl:w-[250px]">
                             {/* Best Selling Badge */}
                             <motion.div
                               initial={{ opacity: 0, scale: 0 }}
@@ -476,7 +475,7 @@ const Home = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8 }}
-          className="relative lg:hidden w-full flex-1 bg-slate-900 overflow-hidden min-h-[400px]"
+          className="relative xl:hidden w-full flex-1 bg-slate-900 overflow-hidden min-h-[320px] sm:min-h-[400px]"
         >
           <div
             className="absolute inset-0 bg-cover bg-center opacity-20 blur-md"
@@ -542,7 +541,7 @@ const Home = () => {
             transition={{ duration: 0.6 }}
             className="mb-12 text-center"
           >
-            <h2 className="mb-3 text-4xl font-bold text-white md:text-5xl">
+            <h2 className="mb-3 text-3xl font-bold text-white sm:text-4xl md:text-5xl">
               Featured Books
             </h2>
             <p className="text-lg text-slate-400">
@@ -556,7 +555,7 @@ const Home = () => {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.1 }}
-              className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4"
+              className="grid gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4"
             >
               {featuredBooks.map((book, index) => (
                 <BookCard

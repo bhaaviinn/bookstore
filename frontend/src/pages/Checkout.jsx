@@ -3,7 +3,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { motion as Motion } from "framer-motion";
 import { toast } from "react-toastify";
-import { clearCart } from "../../store/cartSlice";
+import { clearCart } from "../redux/slices/cartSlice";
 import orderService from "../services/orderServices";
 import { getUserAddresses } from "../services/authServices";
 
@@ -20,9 +20,6 @@ const Checkout = () => {
     const script = document.createElement("script");
     script.src = "https://checkout.razorpay.com/v1/checkout.js";
     script.async = true;
-    script.onload = () => {
-      console.log("Razorpay SDK loaded successfully");
-    };
     script.onerror = () => {
       console.error("Failed to load Razorpay SDK");
     };
@@ -158,7 +155,6 @@ const Checkout = () => {
       };
 
       const createdOrder = await orderService.createOrder(orderData);
-      // console.log("Order Created:", createdOrder);
 
       const RAZORPAY_KEY = import.meta.env.VITE_RAZORPAY_KEY_ID;
 
@@ -166,9 +162,6 @@ const Checkout = () => {
         toast.error("Server failed to create Razorpay Order ID");
         return;
       }
-
-      console.log("Debug: Razorpay Key ID:", RAZORPAY_KEY);
-      console.log("Debug: Razorpay Order ID:", createdOrder.razorpayOrderId);
 
       const options = {
         key: RAZORPAY_KEY,

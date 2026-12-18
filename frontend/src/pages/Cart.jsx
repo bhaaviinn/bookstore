@@ -6,7 +6,7 @@ import {
   removeFromCart,
   increaseQuantity,
   decreaseQuantity,
-} from "../../store/cartSlice";
+} from "../redux/slices/cartSlice";
 
 const Cart = () => {
   const { items: cartItems } = useSelector((state) => state.cart);

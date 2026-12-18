@@ -42,4 +42,3 @@ export default defineConfig({
     chunkSizeWarningLimit: 600,
   }
 })
-// Force restart to pick up new dependencies

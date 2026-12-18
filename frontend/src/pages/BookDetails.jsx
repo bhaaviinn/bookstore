@@ -9,7 +9,7 @@ import { toast } from "react-toastify";
 
 import { getBookById, createReview } from "../services/bookServices.js";
 import { useDispatch } from "react-redux";
-import { addToCart } from "../../store/cartSlice";
+import { addToCart } from "../redux/slices/cartSlice";
 
 function BookDetails() {
   const { id } = useParams();

@@ -1,8 +1,4 @@
 import nodemailer from "nodemailer";
-import dns from "dns";
-
-// 🔑 Force IPv4 (Render + Gmail issue fix)
-dns.setDefaultResultOrder("ipv4first");
 
 let cachedTransporter = null;
 

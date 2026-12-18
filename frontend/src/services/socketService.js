@@ -2,15 +2,14 @@ import io from 'socket.io-client';
 import { store } from '../redux/store';
 import { addNotification } from '../redux/slices/notificationSlice';
 import { addMessage } from '../redux/slices/chatSlice';
+import { API_URL } from '../config/api';
 
 let socket;
-
-const ENDPOINT = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 export const connectSocket = (userToken) => {
     if (socket) return socket;
 
-    socket = io(ENDPOINT, {
+    socket = io(API_URL, {
         query: { token: userToken }
     });
 

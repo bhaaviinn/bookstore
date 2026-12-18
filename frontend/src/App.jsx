@@ -13,8 +13,8 @@ import SellerLayout from "./layouts/SellerLayout.jsx";
 import DeliveryLayout from "./layouts/DeliveryLayout.jsx";
 import { connectSocket, disconnectSocket } from "./services/socketService.js";
 import { useSelector } from "react-redux";
+import { SakuraRain } from "sakura-rain/react";
 
-// Lazy Load Pages
 // Lazy Load Pages
 const Home = lazy(() => import("./pages/Home.jsx"));
 const Books = lazy(() => import("./pages/Books.jsx"));
@@ -124,6 +124,7 @@ const App = () => {
     <div
       className={`overflow-x-hidden max-w-full ${!hideLayout ? "pt-16" : ""}`}
     >
+      <SakuraRain count={48} wind={0.35} speed={0.85} zIndex={30} />
       <ToastContainer
         position="top-right"
         autoClose={3000}
@@ -231,7 +232,6 @@ const App = () => {
           "/register",
           "/verify-otp",
           "/profile",
-          "/cart",
           "/cart",
           "/checkout",
           "/my-orders",

@@ -2,10 +2,9 @@ import React, { useEffect, useState } from "react";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import io from "socket.io-client";
+import { API_URL } from "../config/api";
 
-const SOCKET_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
-// Strip /api if present for socket connection (usually sockets are at root)
-const socketBase = SOCKET_URL.replace("/api", "");
+const socketBase = API_URL.replace(/\/api\/?$/, "");
 
 // Fix Leaflet Icon
 import L from "leaflet";

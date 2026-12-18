@@ -17,7 +17,6 @@ const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const menuRef = useRef(null);
   const navigate = useNavigate();
-  // const dispatch = useDispatch();
   const cartCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
 
   // Read auth from localStorage
@@ -40,7 +39,6 @@ const Header = () => {
 
       setLoggedIn(!!token);
       setUserName(name || "");
-      setUserName(name || "");
       setIsAdmin(role === "admin");
       setIsSeller(role === "seller");
       setIsDelivery(role === "delivery");
@@ -49,6 +47,15 @@ const Header = () => {
     readAuth();
     window.addEventListener("storage", readAuth);
     return () => window.removeEventListener("storage", readAuth);
+  }, []);
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 1024px)");
+    const closeOnDesktop = () => {
+      if (media.matches) setMobileMenuOpen(false);
+    };
+    media.addEventListener("change", closeOnDesktop);
+    return () => media.removeEventListener("change", closeOnDesktop);
   }, []);
 
   // Close dropdown on outside click & ESC
@@ -92,17 +99,17 @@ const Header = () => {
         </Link>
 
         {/* Search Bar - Desktop */}
-        <div className="hidden md:flex flex-1 max-w-md mx-4">
+        <div className="hidden lg:flex flex-1 min-w-0 max-w-xs xl:max-w-md mx-2 xl:mx-4">
           <SearchBar />
         </div>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-4 text-sm font-medium">
+        <nav className="hidden lg:flex items-center gap-1 xl:gap-3 text-sm font-medium shrink-0">
           {links.map((link) => (
             <Link
               key={link.to}
               to={link.to}
-              className="rounded-md px-3 py-2 transition hover:bg-white/5 hover:text-emerald-400"
+              className="rounded-md px-2 xl:px-3 py-2 transition hover:bg-white/5 hover:text-emerald-400"
             >
               {link.label}
             </Link>
@@ -273,7 +280,7 @@ const Header = () => {
 
         {/* Mobile Menu Button */}
         <button
-          className="md:hidden p-2 text-slate-300 hover:text-white transition-colors"
+          className="lg:hidden p-2 text-slate-300 hover:text-white transition-colors"
           onClick={() => setMobileMenuOpen(true)}
           aria-label="Open menu"
         >
@@ -304,7 +311,7 @@ const Header = () => {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="fixed inset-0 bg-black/60 backdrop-blur-sm z-999 md:hidden"
+                  className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[60] lg:hidden"
                 />
 
                 {/* Drawer */}
@@ -313,9 +320,12 @@ const Header = () => {
                   animate={{ x: 0 }}
                   exit={{ x: "100%" }}
                   transition={{ type: "spring", damping: 25, stiffness: 200 }}
-                  className="fixed inset-y-0 right-0 w-64 bg-slate-950 border-l border-white/10 z-1000 md:hidden flex flex-col shadow-2xl"
+                  className="fixed inset-y-0 right-0 w-full max-w-xs bg-slate-950 border-l border-white/10 z-[70] lg:hidden flex flex-col shadow-2xl"
                 >
                   {/* Close Button Area */}
+                  <div className="px-4 pt-4">
+                    <SearchBar onNavigate={() => setMobileMenuOpen(false)} />
+                  </div>
                   <div className="flex justify-end p-4 border-b border-white/5">
                     <button
                       onClick={() => setMobileMenuOpen(false)}

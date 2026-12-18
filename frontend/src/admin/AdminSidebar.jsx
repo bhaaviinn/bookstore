@@ -84,7 +84,7 @@ const AdminSidebar = ({ isOpen, onClose }) => {
                   },
                 },
               }}
-              className="fixed inset-y-0 left-0 w-64 bg-slate-950 border-r border-white/10 z-50 md:hidden flex flex-col"
+              className="fixed inset-y-0 left-0 w-64 bg-slate-950 border-r border-white/10 z-[60] md:hidden flex flex-col"
             >
               <div className="flex justify-end p-2">
                 <button

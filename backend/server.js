@@ -1,9 +1,6 @@
 import dotenv from 'dotenv';
 dotenv.config();
 
-import dns from 'dns';
-dns.setDefaultResultOrder('ipv4first');
-
 import express from 'express';
 import cors from 'cors';
 import jwt from 'jsonwebtoken';
@@ -38,25 +35,43 @@ import { notFound, errorHandler } from './middlewares/errorMiddleware.js';
 const app = express();
 const httpServer = createServer(app);
 
-// CORS configuration - allow all origins in production for Vercel
+const configuredOrigins = (process.env.FRONTEND_URL || "")
+  .split(",")
+  .map((value) => value.trim().replace(/\/$/, ""))
+  .filter(Boolean);
+
+const allowedOrigins = new Set([
+  "http://localhost:5173",
+  "http://localhost:4173",
+  "http://127.0.0.1:5173",
+  "http://127.0.0.1:4173",
+  "https://nerdyenough.vercel.app",
+  "https://bookstore-rnnf.onrender.com",
+  ...configuredOrigins,
+]);
+
 const corsOptions = {
   origin: function (origin, callback) {
-    // Allow requests with no origin (mobile apps, Postman, etc.)
     if (!origin) return callback(null, true);
 
-    const allowedOrigins = [
-      "http://localhost:5173",
-      "http://localhost:5174",
-      "http://localhost:5175",
-      "https://nerdyenough.vercel.app", // Vercel deployment
-      "https://bookstore-rnnf.onrender.com", // Render deployment
-    ];
-
-    if (allowedOrigins.indexOf(origin) !== -1 || origin.includes('vercel.app')) {
-      callback(null, true);
-    } else {
-      callback(null, true); // Allow all for now
+    let hostname = "";
+    try {
+      hostname = new URL(origin).hostname;
+    } catch {
+      return callback(null, false);
     }
+
+    const localHost = hostname === "localhost" || hostname === "127.0.0.1";
+    const hosted =
+      hostname === "vercel.app" ||
+      hostname.endsWith(".vercel.app") ||
+      hostname.endsWith(".onrender.com");
+
+    if (localHost || hosted || allowedOrigins.has(origin)) {
+      return callback(null, true);
+    }
+
+    return callback(null, false);
   },
   methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
   credentials: true,
@@ -182,4 +197,3 @@ app.use(errorHandler);
 httpServer.listen(PORT, () => {
   console.log(`Server is running on port: http://localhost:${PORT}`);
 });
-// Trigger nodemon restart after direct connection string update

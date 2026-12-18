@@ -4,7 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { motion as Motion, AnimatePresence } from "framer-motion";
 import { getAllBooks } from "../services/bookServices";
 
-const SearchBar = () => {
+const SearchBar = ({ onNavigate }) => {
   const [query, setQuery] = useState("");
   const [suggestions, setSuggestions] = useState([]);
   const [allBooks, setAllBooks] = useState([]);
@@ -68,13 +68,14 @@ const SearchBar = () => {
   const handleKeyDown = (e) => {
     if (e.key === "Enter" && query.trim()) {
       setShowSuggestions(false);
+      onNavigate?.();
       navigate(`/search?q=${encodeURIComponent(query.trim())}`);
     }
   };
 
   return (
     <div
-      className="relative w-full max-w-md mx-auto hidden md:block"
+      className="relative w-full min-w-0"
       ref={searchRef}
     >
       <div className="relative group">
@@ -122,7 +123,10 @@ const SearchBar = () => {
                   <li key={book._id}>
                     <Link
                       to={`/books/${book._id}`}
-                      onClick={clearSearch}
+                      onClick={() => {
+                        clearSearch();
+                        onNavigate?.();
+                      }}
                       className="flex items-center px-4 py-3 hover:bg-white/5 transition-colors group"
                     >
                       <div className="shrink-0 h-10 w-10 rounded-md overflow-hidden border border-white/10 group-hover:border-emerald-500/50 transition-colors">
