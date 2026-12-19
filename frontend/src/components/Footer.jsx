@@ -108,7 +108,7 @@ function Footer() {
             </div>
             <div>
               <h3 className="text-lg font-bold mb-4 text-white">Contact</h3>
-              <p className="text-slate-400">Email: opbhavin21@gmail.com</p>
+              <p className="text-slate-400">Email: bhaaviinn@gmail.com</p>
               <p className="text-slate-400">Phone: 9316134234</p>
             </div>
           </div>

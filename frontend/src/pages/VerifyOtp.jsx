@@ -44,6 +44,9 @@ function VerifyOtp() {
         localStorage.setItem("token", response.token);
         localStorage.setItem("user", JSON.stringify(response.user));
         localStorage.setItem("userName", response.user.name);
+        // Notify same tab + other tabs
+        window.dispatchEvent(new Event("storage"));
+        window.dispatchEvent(new Event("auth-updated"));
       }
 
       // Clear register email

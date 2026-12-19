@@ -37,8 +37,9 @@ const Login = () => {
         localStorage.setItem("user", JSON.stringify(response.user));
         localStorage.setItem("userName", response.user.name);
 
-        // Notify other tabs
+        // Notify other tabs + same tab
         window.dispatchEvent(new Event("storage"));
+        window.dispatchEvent(new Event("auth-updated"));
 
         toast.success("Login successful!");
         navigate("/home");
@@ -60,6 +61,7 @@ const Login = () => {
         localStorage.setItem("userName", response.user.name);
         // Dispatch storage event to notify other components
         window.dispatchEvent(new Event("storage"));
+        window.dispatchEvent(new Event("auth-updated"));
         toast.success("Google login successful! 🚀");
         navigate("/home");
       }

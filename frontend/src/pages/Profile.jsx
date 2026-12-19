@@ -46,6 +46,7 @@ export default function Profile() {
         const userData = await getProfile();
         setUser(userData);
         localStorage.setItem("user", JSON.stringify(userData));
+        window.dispatchEvent(new Event("auth-updated"));
       } catch (error) {
         console.error("Failed to fetch profile", error);
       }

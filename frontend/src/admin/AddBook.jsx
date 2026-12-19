@@ -58,7 +58,9 @@ const AddBook = () => {
 
       if (isBulkImport) {
         // Bulk Import
+        console.log("Sending bulk data:", bulkData);
         const response = await createManyBooks(bulkData, token);
+        console.log("Bulk import response:", response);
         toast.success(response.message);
       } else {
         // Single Creation
@@ -76,7 +78,9 @@ const AddBook = () => {
 
       navigate("/admin/books-management");
     } catch (err) {
-      toast.error(err.message || "Failed to create book(s)");
+      console.error("Bulk import error:", err);
+      console.error("Error response:", err.response?.data);
+      toast.error(err.response?.data?.message || err.message || "Failed to create book(s)");
     } finally {
       setLoading(false);
     }
@@ -94,12 +98,18 @@ const AddBook = () => {
         const json = JSON.parse(event.target.result);
 
         if (Array.isArray(json)) {
-          // Validate array content briefly (optional, or rely on backend)
-          const valid = json.every((item) => item.title && item.author);
+          // Validate array content - backend requires title, author, price, description, genre, image
+          const requiredFields = ['title', 'author', 'price', 'description', 'genre', 'image'];
+          const valid = json.every((item) => 
+            requiredFields.every(field => item[field] !== undefined && item[field] !== null && item[field] !== '')
+          );
           if (!valid) {
             toast.warn(
-              "Some items in the list might be missing title or author."
+              "Some items are missing required fields (title, author, price, description, genre, image). Backend will reject invalid entries."
             );
+            console.log("Items with missing fields:", json.filter(item => 
+              requiredFields.some(field => item[field] === undefined || item[field] === null || item[field] === '')
+            ));
           }
           setBulkData(json);
           setIsBulkImport(true);

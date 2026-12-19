@@ -60,6 +60,10 @@ function Register() {
         localStorage.setItem("user", JSON.stringify(data.user));
         // Also store for OTP logic if they choose to verify
         localStorage.setItem("registerEmail", form.email);
+
+        // Notify same tab + other tabs
+        window.dispatchEvent(new Event("storage"));
+        window.dispatchEvent(new Event("auth-updated"));
       }
 
       // Show choice toast or modal? For simplicity, we'll use a custom toast or just navigate to a choice handling state?
@@ -88,6 +92,7 @@ function Register() {
         localStorage.setItem("user", JSON.stringify(response.user));
         // Dispatch storage event to notify other components
         window.dispatchEvent(new Event("storage"));
+        window.dispatchEvent(new Event("auth-updated"));
         toast.success("Account created via Google! 🎉");
         navigate("/home");
       }

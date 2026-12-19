@@ -1,6 +1,21 @@
 import dotenv from 'dotenv';
 dotenv.config();
 
+// Global crash protection - prevent server from crashing on unhandled async errors
+process.on('uncaughtException', (err) => {
+  console.error('❌ UNCAUGHT EXCEPTION! 💥 Shutting down...');
+  console.error(err.name, err.message);
+  console.error(err.stack);
+  process.exit(1);
+});
+
+process.on('unhandledRejection', (err, promise) => {
+  console.error('❌ UNHANDLED REJECTION! 💥');
+  console.error(err.name, err.message);
+  console.error(err.stack);
+  // Don't exit - log and continue
+});
+
 import express from 'express';
 import cors from 'cors';
 import jwt from 'jsonwebtoken';

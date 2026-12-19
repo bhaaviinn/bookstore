@@ -372,7 +372,7 @@ function AboutUs() {
             className="grid gap-4 sm:grid-cols-2"
           >
             {[
-              { text: "📧 Email: opbhavin21@gmail.com" },
+              { text: "📧 Email: bhaaviinn@gmail.com" },
               { text: "📞 Phone: 9316134234" },
               { text: "📍 Location: Gandhinagar" },
             ].map((contact, index) => (

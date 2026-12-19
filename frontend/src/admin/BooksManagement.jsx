@@ -13,7 +13,7 @@ const BooksManagement = () => {
   const fetchBooks = async () => {
     try {
       setLoading(true);
-      const res = await getAllBooks();
+      const res = await getAllBooks({ limit: 1000 });
       if (res && Array.isArray(res.books)) {
         setBooks(res.books);
       } else {

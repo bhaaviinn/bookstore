@@ -46,7 +46,12 @@ const Header = () => {
 
     readAuth();
     window.addEventListener("storage", readAuth);
-    return () => window.removeEventListener("storage", readAuth);
+    // Also listen for custom event dispatched after login in same tab
+    window.addEventListener("auth-updated", readAuth);
+    return () => {
+      window.removeEventListener("storage", readAuth);
+      window.removeEventListener("auth-updated", readAuth);
+    };
   }, []);
 
   useEffect(() => {

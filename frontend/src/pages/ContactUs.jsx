@@ -31,7 +31,7 @@ const ContactUs = () => {
   };
 
   const contactInfo = [
-    { title: "Email", content: "opbhavin21@gmail.com", icon: "📧" },
+    { title: "Email", content: "bhaaviinn@gmail.com", icon: "📧" },
     { title: "Phone", content: "9316134234", icon: "📞" },
     {
       title: "Address",
@@ -55,7 +55,7 @@ const ContactUs = () => {
         />
         <meta
           name="keywords"
-          content="contact nerdy enough, book support, customer support, email opbhavin21@gmail.com, phone 9316134234"
+          content="contact nerdy enough, book support, customer support, email bhaaviinn@gmail.com, phone 9316134234"
         />
         <link rel="canonical" href="https://nerdyenough.vercel.app/contact-us" />
       </Helmet>
